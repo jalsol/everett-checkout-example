@@ -2,7 +2,7 @@ package checkout
 
 import "testing"
 
-func TestDiscountBeforeCheckout(t *testing.T) {
+func TestCheckoutUsesCurrentTotal(t *testing.T) {
 	cart := NewCart(100)
 	cart.ApplyDiscount(10)
 	cart.Checkout()
