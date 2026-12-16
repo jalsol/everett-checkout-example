@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compare input-plus-schedule search with plain go test and GoSim alone.
+# Compare plain Go, GoSim alone, random inputs under GoSim and Everett.
 set -u
 
 cd "$(dirname "$0")"
@@ -17,11 +17,19 @@ start=$(date +%s)
 go test ./flagship -run '^TestWeightedWorkload$' -count="$runs" >"$out/plain.log" 2>&1
 plain_status=$?
 plain_seconds=$(( $(date +%s) - start ))
+plain_failures=$(grep -c 'FAIL: TestWeightedWorkload' "$out/plain.log" || true)
 
 start=$(date +%s)
 go tool gosim test -features rt -run '^TestWeightedWorkload$' -seeds "1-$runs" ./flagship >"$out/gosim.log" 2>&1
 gosim_status=$?
 gosim_seconds=$(( $(date +%s) - start ))
+gosim_failures=$(grep -c 'FAIL: TestWeightedWorkload' "$out/gosim.log" || true)
+
+start=$(date +%s)
+go tool gosim test -features rt -run '^TestWeightedRandom$' -seeds "1-$runs" ./flagship >"$out/random.log" 2>&1
+random_status=$?
+random_seconds=$(( $(date +%s) - start ))
+random_failures=$(grep -c 'FAIL: TestWeightedRandom' "$out/random.log" || true)
 
 if [ ! -x "$everett" ]; then
     echo "set EVERETT to the Everett binary (default: $everett)" >&2
@@ -40,7 +48,8 @@ if [ -d "$out/findings" ]; then
 fi
 
 echo "executions: $runs per mode"
-printf '%-14s exit=%-3s findings=%-3s time=%ss\n' 'plain go' "$plain_status" 0 "$plain_seconds"
-printf '%-14s exit=%-3s findings=%-3s time=%ss\n' 'goSim alone' "$gosim_status" 0 "$gosim_seconds"
-printf '%-14s exit=%-3s findings=%-3s time=%ss\n' 'everett' "$everett_status" "$findings" "$everett_seconds"
+printf '%-16s exit=%-3s failures=%-3s time=%ss\n' 'plain go' "$plain_status" "$plain_failures" "$plain_seconds"
+printf '%-16s exit=%-3s failures=%-3s time=%ss\n' 'goSim alone' "$gosim_status" "$gosim_failures" "$gosim_seconds"
+printf '%-16s exit=%-3s failures=%-3s time=%ss\n' 'goSim + random' "$random_status" "$random_failures" "$random_seconds"
+printf '%-16s exit=%-3s failures=%-3s time=%ss\n' 'everett' "$everett_status" "$findings" "$everett_seconds"
 echo "logs: $out"

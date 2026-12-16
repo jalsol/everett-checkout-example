@@ -6,7 +6,7 @@
   "discovery": {
     "identity": {
       "test_id": "TestWeightedWorkload",
-      "build_digest": "b289af94d242c4ed4b5bdb1a7c4fc9882f79a6850f38d6227ed1229fc56eda82",
+      "build_digest": "7cd1e62a0ee9881ce2467370f77a5026e2fca4c521c5e58ef2eaac397a5494e9",
       "replay_revision": "gosim-replay-v3",
       "toolchain": "go1.26.12",
       "target": "linux/amd64",
@@ -14,7 +14,7 @@
         "rt"
       ],
       "fixture_digest": "6ecb2c06fdf4eac98a3c1a61618df836b7b6be7061b8636a3d0aa1b183fa8c60",
-      "seed": 45,
+      "seed": 4,
       "trace": "program-v1"
     },
     "program": {
@@ -23,75 +23,75 @@
         "package": "example.org/semaphore-repro/flagship",
         "name": "TestWeightedWorkload"
       },
-      "seed": 45,
-      "input_seed": 1,
+      "seed": 4,
+      "input_seed": 4,
       "mode": "search",
       "decisions": [
         {
           "kind": "int",
           "min": 1,
           "max": 100,
-          "int": 100
+          "int": 76
         },
         {
           "kind": "int",
           "min": 1,
           "max": 100,
-          "int": 77
+          "int": 9
         },
         {
           "kind": "int",
           "min": 1,
           "max": 100,
-          "int": 57
+          "int": 9
         },
         {
           "kind": "int",
           "min": 1,
           "max": 100,
-          "int": 13
+          "int": 75
         },
         {
           "kind": "int",
           "min": 1,
           "max": 100,
-          "int": 54
+          "int": 22
         },
         {
           "kind": "int",
           "min": 1,
           "max": 100,
-          "int": 96
+          "int": 80
         },
         {
           "kind": "int",
           "min": 1,
           "max": 100,
-          "int": 77
+          "int": 48
         },
         {
           "kind": "int",
           "min": 1,
           "max": 100,
-          "int": 56
+          "int": 97
         },
         {
           "kind": "int",
           "min": 1,
           "max": 100,
-          "int": 53
+          "int": 64
         },
         {
           "kind": "int",
           "min": 1,
           "max": 100,
-          "int": 90
+          "int": 35
         },
         {
           "kind": "int",
           "min": 1,
           "max": 100,
-          "int": 54
+          "int": 40
         }
       ],
       "properties": [
@@ -105,21 +105,21 @@
           "property": "request-progress",
           "kind": "always",
           "condition": true,
-          "detail": "request 0 weight=9 deadline=50ms safety acquire=\u003cnil\u003e; capacity=24 held=1 free=23",
+          "detail": "request 0 weight=9 deadline=50ms safety acquire=\u003cnil\u003e; capacity=20 held=1 free=19",
           "at_ns": 50000000
         },
         {
           "property": "request-progress",
           "kind": "always",
           "condition": true,
-          "detail": "request 1 weight=24 deadline=6ms acquire=context deadline exceeded; capacity=24 held=1 free=23",
+          "detail": "request 1 weight=20 deadline=7ms acquire=context deadline exceeded; capacity=20 held=1 free=19",
           "at_ns": 50000000
         },
         {
           "property": "request-progress",
           "kind": "always",
           "condition": false,
-          "detail": "request 2 weight=5 deadline=50ms safety acquire=context deadline exceeded; capacity=24 held=1 free=23",
+          "detail": "request 2 weight=4 deadline=50ms safety acquire=context deadline exceeded; capacity=20 held=1 free=19",
           "at_ns": 50000000
         }
       ],
@@ -138,14 +138,14 @@
           }
         }
       ],
-      "checksum": "557844106d5aac9c4b97d15f1c346be22fe4b4d5c2e5a6d7bf101efc2e2a6d50"
+      "checksum": "4d72c1d88d5ef28069a218525d01b25448fb881a14983db36b42038afc1857fc"
     }
   },
   "replays": [
     {
       "identity": {
         "test_id": "TestWeightedWorkload",
-        "build_digest": "b289af94d242c4ed4b5bdb1a7c4fc9882f79a6850f38d6227ed1229fc56eda82",
+        "build_digest": "7cd1e62a0ee9881ce2467370f77a5026e2fca4c521c5e58ef2eaac397a5494e9",
         "replay_revision": "gosim-replay-v3",
         "toolchain": "go1.26.12",
         "target": "linux/amd64",
@@ -153,7 +153,7 @@
           "rt"
         ],
         "fixture_digest": "6ecb2c06fdf4eac98a3c1a61618df836b7b6be7061b8636a3d0aa1b183fa8c60",
-        "seed": 45,
+        "seed": 4,
         "trace": "program-v1"
       },
       "program": {
@@ -162,75 +162,75 @@
           "package": "example.org/semaphore-repro/flagship",
           "name": "TestWeightedWorkload"
         },
-        "seed": 45,
-        "input_seed": 1,
+        "seed": 4,
+        "input_seed": 4,
         "mode": "replay",
         "decisions": [
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 100
+            "int": 76
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 77
+            "int": 9
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 57
+            "int": 9
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 13
+            "int": 75
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 54
+            "int": 22
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 96
+            "int": 80
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 77
+            "int": 48
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 56
+            "int": 97
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 53
+            "int": 64
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 90
+            "int": 35
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 54
+            "int": 40
           }
         ],
         "properties": [
@@ -244,21 +244,21 @@
             "property": "request-progress",
             "kind": "always",
             "condition": true,
-            "detail": "request 0 weight=9 deadline=50ms safety acquire=\u003cnil\u003e; capacity=24 held=1 free=23",
+            "detail": "request 0 weight=9 deadline=50ms safety acquire=\u003cnil\u003e; capacity=20 held=1 free=19",
             "at_ns": 50000000
           },
           {
             "property": "request-progress",
             "kind": "always",
             "condition": true,
-            "detail": "request 1 weight=24 deadline=6ms acquire=context deadline exceeded; capacity=24 held=1 free=23",
+            "detail": "request 1 weight=20 deadline=7ms acquire=context deadline exceeded; capacity=20 held=1 free=19",
             "at_ns": 50000000
           },
           {
             "property": "request-progress",
             "kind": "always",
             "condition": false,
-            "detail": "request 2 weight=5 deadline=50ms safety acquire=context deadline exceeded; capacity=24 held=1 free=23",
+            "detail": "request 2 weight=4 deadline=50ms safety acquire=context deadline exceeded; capacity=20 held=1 free=19",
             "at_ns": 50000000
           }
         ],
@@ -277,13 +277,13 @@
             }
           }
         ],
-        "checksum": "557844106d5aac9c4b97d15f1c346be22fe4b4d5c2e5a6d7bf101efc2e2a6d50"
+        "checksum": "4d72c1d88d5ef28069a218525d01b25448fb881a14983db36b42038afc1857fc"
       }
     },
     {
       "identity": {
         "test_id": "TestWeightedWorkload",
-        "build_digest": "b289af94d242c4ed4b5bdb1a7c4fc9882f79a6850f38d6227ed1229fc56eda82",
+        "build_digest": "7cd1e62a0ee9881ce2467370f77a5026e2fca4c521c5e58ef2eaac397a5494e9",
         "replay_revision": "gosim-replay-v3",
         "toolchain": "go1.26.12",
         "target": "linux/amd64",
@@ -291,7 +291,7 @@
           "rt"
         ],
         "fixture_digest": "6ecb2c06fdf4eac98a3c1a61618df836b7b6be7061b8636a3d0aa1b183fa8c60",
-        "seed": 45,
+        "seed": 4,
         "trace": "program-v1"
       },
       "program": {
@@ -300,75 +300,75 @@
           "package": "example.org/semaphore-repro/flagship",
           "name": "TestWeightedWorkload"
         },
-        "seed": 45,
-        "input_seed": 1,
+        "seed": 4,
+        "input_seed": 4,
         "mode": "replay",
         "decisions": [
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 100
+            "int": 76
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 77
+            "int": 9
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 57
+            "int": 9
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 13
+            "int": 75
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 54
+            "int": 22
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 96
+            "int": 80
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 77
+            "int": 48
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 56
+            "int": 97
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 53
+            "int": 64
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 90
+            "int": 35
           },
           {
             "kind": "int",
             "min": 1,
             "max": 100,
-            "int": 54
+            "int": 40
           }
         ],
         "properties": [
@@ -382,21 +382,21 @@
             "property": "request-progress",
             "kind": "always",
             "condition": true,
-            "detail": "request 0 weight=9 deadline=50ms safety acquire=\u003cnil\u003e; capacity=24 held=1 free=23",
+            "detail": "request 0 weight=9 deadline=50ms safety acquire=\u003cnil\u003e; capacity=20 held=1 free=19",
             "at_ns": 50000000
           },
           {
             "property": "request-progress",
             "kind": "always",
             "condition": true,
-            "detail": "request 1 weight=24 deadline=6ms acquire=context deadline exceeded; capacity=24 held=1 free=23",
+            "detail": "request 1 weight=20 deadline=7ms acquire=context deadline exceeded; capacity=20 held=1 free=19",
             "at_ns": 50000000
           },
           {
             "property": "request-progress",
             "kind": "always",
             "condition": false,
-            "detail": "request 2 weight=5 deadline=50ms safety acquire=context deadline exceeded; capacity=24 held=1 free=23",
+            "detail": "request 2 weight=4 deadline=50ms safety acquire=context deadline exceeded; capacity=20 held=1 free=19",
             "at_ns": 50000000
           }
         ],
@@ -415,7 +415,7 @@
             }
           }
         ],
-        "checksum": "557844106d5aac9c4b97d15f1c346be22fe4b4d5c2e5a6d7bf101efc2e2a6d50"
+        "checksum": "4d72c1d88d5ef28069a218525d01b25448fb881a14983db36b42038afc1857fc"
       }
     }
   ],

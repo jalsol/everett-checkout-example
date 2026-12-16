@@ -2,7 +2,7 @@ module example.org/semaphore-repro
 
 go 1.26.12
 
-require github.com/jalsol/everett v0.1.1-0.20261216183828-64438e3bf68e
+require github.com/jalsol/everett v0.1.1-0.20261216201226-b3f049e89e69
 
 require (
 	github.com/dave/dst v0.27.3 // indirect

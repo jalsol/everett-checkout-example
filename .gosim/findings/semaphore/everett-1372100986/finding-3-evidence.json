@@ -6,7 +6,7 @@
   "discovery": {
     "identity": {
       "test_id": "TestCancellation",
-      "build_digest": "b289af94d242c4ed4b5bdb1a7c4fc9882f79a6850f38d6227ed1229fc56eda82",
+      "build_digest": "7cd1e62a0ee9881ce2467370f77a5026e2fca4c521c5e58ef2eaac397a5494e9",
       "replay_revision": "gosim-replay-v3",
       "toolchain": "go1.26.12",
       "target": "linux/amd64",
@@ -63,7 +63,7 @@
     {
       "identity": {
         "test_id": "TestCancellation",
-        "build_digest": "b289af94d242c4ed4b5bdb1a7c4fc9882f79a6850f38d6227ed1229fc56eda82",
+        "build_digest": "7cd1e62a0ee9881ce2467370f77a5026e2fca4c521c5e58ef2eaac397a5494e9",
         "replay_revision": "gosim-replay-v3",
         "toolchain": "go1.26.12",
         "target": "linux/amd64",
@@ -119,7 +119,7 @@
     {
       "identity": {
         "test_id": "TestCancellation",
-        "build_digest": "b289af94d242c4ed4b5bdb1a7c4fc9882f79a6850f38d6227ed1229fc56eda82",
+        "build_digest": "7cd1e62a0ee9881ce2467370f77a5026e2fca4c521c5e58ef2eaac397a5494e9",
         "replay_revision": "gosim-replay-v3",
         "toolchain": "go1.26.12",
         "target": "linux/amd64",
