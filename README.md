@@ -38,7 +38,7 @@ and the pinned Everett version. From the repository root:
 ```sh
 export GOTOOLCHAIN=go1.26.12
 export GOWORK=off
-GOBIN="$PWD/.gosim/bin" go install github.com/jalsol/everett/cmd/everett@v0.1.1-0.20261216180142-c7360108954a
+GOBIN="$PWD/.gosim/bin" go install github.com/jalsol/everett/cmd/everett@v0.1.1-0.20261216183828-64438e3bf68e
 cd harness
 go mod download all
 ```
