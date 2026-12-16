@@ -1,45 +1,153 @@
-# Semaphore cancellation example for Everett
+# Semaphore examples for Everett
 
-This repository reproduces a real concurrency bug in
-[`golang.org/x/sync/semaphore`](https://pkg.go.dev/golang.org/x/sync/semaphore).
-The saved Everett findings and their full evidence are committed under
-`.gosim/findings/`.
+This repository has two Everett examples built on the same vendored
+[`golang.org/x/sync/semaphore`](https://pkg.go.dev/golang.org/x/sync/semaphore)
+snapshot from before its 2020 cancellation fix.
 
-When the front waiter in a semaphore queue is canceled, the old code removes it
-but does not wake later waiters. If the remaining tokens are enough for a later
-waiter, that waiter still sleeps until its own context is done. The bug is
-[golang/go#37852](https://github.com/golang/go/issues/37852). The vendored
-[`upstream/semaphore.go`](upstream/semaphore.go) is the exact upstream file at
-parent commit [`cd5d95a`](https://github.com/golang/sync/commit/cd5d95a43a6e21273425c7ae415d3df9ea832eeb).
+- **Flagship: request progress under a busy semaphore.** The workload only
+  describes ordinary requests and a progress invariant. Plain tests pass.
+  GoSim alone varies simulation seeds but not inputs and still passes. Everett
+  generates the weights, hold times and deadlines and explores the schedule
+  until it confirms a failure.
+- **Quickstart: a canceled waiter strands the next one.** A small test that
+  deliberately encodes the known failing sequence. It shows Everett's finding,
+  exact replay and regression replay in seconds.
+
+The bug is [golang/go#37852](https://github.com/golang/go/issues/37852). The
+vendored [`upstream/semaphore.go`](upstream/semaphore.go) is the exact upstream
+file at parent commit
+[`cd5d95a`](https://github.com/golang/sync/commit/cd5d95a43a6e21273425c7ae415d3df9ea832eeb).
 The fix is upstream commit
 [`43a5402`](https://github.com/golang/sync/commit/43a5402ce75a95522677f77c619865d66b8c57ab),
 "semaphore: unblock waiters when the front waiter cancels", applied here as
-`upstream-fix.patch`.
+[`upstream-fix.patch`](upstream-fix.patch).
 
-The workload in [`starvation_test.go`](starvation_test.go) declares one property:
-after a request for 10 units is canceled while it is first in line, a following
-request for 1 unit must succeed. With 9 units available, the old code leaves it
-blocked until its own context is canceled.
+## Setup
 
-## Reproduce
-
-Build the CLI from the Everett checkout, then run this example with the pinned
-toolchain:
+Use Linux amd64 with Go and a C compiler. The example pins the workload and CLI
+to the same Everett revision. The first build can take a while.
 
 ```sh
 export GOTOOLCHAIN=go1.26.12
 export GOWORK=off
 GOBIN="$PWD/.gosim/bin" go install github.com/jalsol/everett/cmd/everett@v0.1.1-0.20261216183828-64438e3bf68e
 go mod download all
-.gosim/bin/everett fuzz --test TestCancellation --seeds 1-3 --runs 3 --wall 60s --format text
+everett=.gosim/bin/everett
 ```
 
-The campaign exits `1` and retains three confirmed findings. Each finding has an
-artifact and a separate evidence file:
+## Flagship: finding the request that should have progressed
+
+The workload in [`flagship/flagship_test.go`](flagship/flagship_test.go) holds a
+long-lived reservation, then starts three concurrent requests at the same time.
+Everett supplies each request's weight, hold time and deadline. A request that
+fits the remaining capacity waits for the shared safety deadline; a request
+that does not fit backs off with a short deadline. Every successful request
+releases its weight. The property says that a request fitting in the remaining
+capacity must acquire before the safety deadline. The workload does not name a
+front waiter, a cancellation order or a failing weight. Because all three
+requests arrive together, the simulation seed decides who queues first.
+
+Plain `go test` runs the workload once with its local input fallback and passes:
+
+```sh
+go test ./flagship -run TestWeightedWorkload
+```
+
+GoSim alone varies the simulated schedule across seeds, but the local input
+fallback is unchanged, so it also passes:
+
+```sh
+go tool gosim test -features rt -run TestWeightedWorkload -seeds 1-100 ./flagship
+```
+
+Everett generates inputs and cycles simulation seeds in the same workload. In
+100 candidate executions it confirmed two violations; the first was candidate 45
+(seed 45). Its inputs gave capacity 24, a held weight of 1, and these requests:
+
+| Request | Weight | Hold | Deadline | Acquire result |
+| --- | ---: | ---: | ---: | --- |
+| 0 | 9 | 2ms | 50ms safety | succeeded |
+| 1 | 24 | 1ms | 6ms | `context deadline exceeded` |
+| 2 | 5 | 4ms | 50ms safety | `context deadline exceeded` |
+
+Request 1 did not fit the 23 unheld units, queued first, and timed out while
+request 2 was waiting behind it. Request 2 did fit the remaining capacity, but
+the old code removed the canceled front waiter without waking it. The seed
+decided that request 1 queued before request 2; with the opposite order request
+2 would have acquired first and no violation would be recorded. The workload did
+not encode that order.
+
+The first confirmed finding is checked in with its full evidence:
 
 ```
-.gosim/findings/everett-2410734631/finding-1.json
-.gosim/findings/everett-2410734631/finding-1-evidence.json
+.gosim/findings/flagship/finding-1.json
+.gosim/findings/flagship/finding-1-evidence.json
+```
+
+Inspect and replay it without running the workload:
+
+```sh
+.gosim/bin/everett inspect .gosim/findings/flagship/finding-1.json
+.gosim/bin/everett replay --mode exact .gosim/findings/flagship/finding-1.json
+```
+
+Exact replay exits `1` and reports:
+
+```
+request 2 weight=5 deadline=50ms safety acquire=context deadline exceeded; capacity=24 held=1 free=23
+```
+
+Verify the upstream fix:
+
+```sh
+git apply upstream-fix.patch
+.gosim/bin/everett replay --mode regression .gosim/findings/flagship/finding-1.json
+git apply -R upstream-fix.patch
+```
+
+Regression replay exits `0`; the property is still exercised and now holds.
+
+### Benchmark
+
+Run all three modes with the same 100 candidate executions and the same workload:
+
+```sh
+./benchmark.sh
+```
+
+The script runs plain `go test` 100 times, GoSim alone for seeds 1-100, and
+Everett with `--runs 100 --seeds 1-100`. A local Linux amd64 run with Go
+1.26.12 and GoSim v0.9.2 produced:
+
+| Mode | What varies | Candidate executions | Exit | Confirmed findings |
+| --- | --- | ---: | ---: | ---: |
+| plain `go test` | real scheduler, local inputs | 100 | 0 | 0 |
+| GoSim alone | simulation seed, local inputs | 100 | 0 | 0 |
+| Everett | generated inputs and simulation seed | 100 | 1 | 2, first at candidate 45 |
+
+Everett additionally reruns a violating candidate twice before keeping the
+finding. Those confirmation runs verify reproducibility; the 100 is the search
+budget shared by all three modes. The script writes its logs under
+`.gosim/benchmark/`.
+
+## Quickstart: a canceled waiter strands the next one
+
+The workload in [`starvation_test.go`](starvation_test.go) declares one property:
+after a request for 10 units is canceled while it is first in line, a following
+request for 1 unit must succeed. With 9 units available, the old code leaves it
+blocked until its own context is canceled. This workload deliberately encodes
+that sequence, so it is the quickstart rather than a discovery example.
+
+```sh
+.gosim/bin/everett fuzz --test TestCancellation --seeds 1-3 --runs 3 --wall 60s --format text --output .gosim/findings/semaphore
+```
+
+The campaign exits `1` and retains three confirmed findings. The checked-in
+findings are under `.gosim/findings/semaphore/everett-192955268/`:
+
+```
+.gosim/findings/semaphore/everett-192955268/finding-1.json
+.gosim/findings/semaphore/everett-192955268/finding-1-evidence.json
 ```
 
 The recorded evaluation detail is:
@@ -48,38 +156,25 @@ The recorded evaluation detail is:
 large request canceled, 9 units available, acquire(1) returned context canceled
 ```
 
-Plain `go test ./...` can also observe the failure because this workload uses
-real sleeps; Everett adds deterministic scheduling and retained replay evidence.
-
-## Inspect and replay a saved finding
-
-The committed artifacts can be read without running the workload:
+Plain `go test ./...` also observes this failure. Everett adds deterministic
+scheduling and retained replay evidence. Inspect and replay a saved finding:
 
 ```sh
-.gosim/bin/everett inspect .gosim/findings/everett-2410734631/finding-1.json
-.gosim/bin/everett replay --mode exact .gosim/findings/everett-2410734631/finding-1.json
+.gosim/bin/everett inspect .gosim/findings/semaphore/everett-192955268/finding-1.json
+.gosim/bin/everett replay --mode exact .gosim/findings/semaphore/everett-192955268/finding-1.json
 ```
 
-Exact replay exits `1` and reproduces the same evaluation detail.
-
-## Verify the upstream fix
-
-Apply the checked-in upstream patch, then replay the saved artifact in regression
-mode:
+Exact replay exits `1` and reproduces the same evaluation detail. Verify the
+upstream fix with regression replay:
 
 ```sh
 git apply upstream-fix.patch
-.gosim/bin/everett replay --mode regression .gosim/findings/everett-2410734631/finding-1.json
+.gosim/bin/everett replay --mode regression .gosim/findings/semaphore/everett-192955268/finding-1.json
+git apply -R upstream-fix.patch
 ```
 
 Regression replay exits `0`. The property is still exercised and now holds:
 `large request canceled, 9 units available, acquire(1) returned <nil>`.
-
-Restore the failing baseline with:
-
-```sh
-git apply -R upstream-fix.patch
-```
 
 The previous checkout example remains available in this repository's history at
 commit [`d2db232`](https://github.com/jalsol/everett-checkout-example/commit/d2db232).
