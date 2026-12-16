@@ -1,1 +1,3 @@
-.gosim/
+.gosim/*
+!.gosim/findings/
+!.gosim/findings/**
