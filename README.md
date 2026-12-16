@@ -15,27 +15,21 @@ The [test in the harness module](harness/checkout_test.go) imports the app
 and Everett's public `scenario` package. It calls the same cart methods as
 the app test and checks that the charge matches the total after both actions.
 
-The test uses the SDK from the Everett development checkout. From this
-repository's root, set `everett` to that checkout's absolute path. A temporary
-Go workspace brings together the app, the test harness, and the SDK.
+The harness pins Everett v0.1.0 and imports the checkout app from this
+repository. From the repository root, install the matching CLI and run the
+harness.
 
 ```sh
 export GOTOOLCHAIN=go1.26.12
-everett=/path/to/everett
-example=$PWD
-work=$(mktemp -d)
+export GOWORK=off
+GOBIN="$PWD/.gosim/bin" go install github.com/jalsol/everett/cmd/everett@v0.1.0
 
-(cd "$everett" && go build -o "$work/everett" ./cmd/everett)
-(cd "$work" && go work init "$example" "$example/harness" "$everett")
-
-cd "$example/harness"
-export GOWORK="$work/go.work"
+cd harness
 go test
-"$work/everett" explore --test TestCheckout --format text --output "$work/findings"
+../.gosim/bin/everett explore --test TestCheckout --format text
 ```
 
 The harness passes with ordinary `go test`. Everett tries both orders and
 reports `checkout -> apply-discount`, with the error `charged 100, expected 90`.
 Exit code 1 means Everett confirmed the violation. The report includes an
-exact replay command. Run that command from the harness directory with the
-same `GOWORK` value.
+exact replay command. Run that command from the harness directory.

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"testing"
 
-	"example.com/checkout"
+	"github.com/jalsol/everett-checkout-example"
 	"github.com/jalsol/everett/scenario"
 )
 
