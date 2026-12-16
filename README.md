@@ -10,7 +10,7 @@ From this repository's root on Linux amd64, with Go, Git and a C compiler, run
 
 ```sh
 export GOTOOLCHAIN=go1.26.12 GOWORK=off
-GOBIN="$PWD/.gosim/bin" go install github.com/jalsol/everett/cmd/everett@v0.1.1-0.20261216201226-b3f049e89e69
+GOBIN="$PWD/.gosim/bin" go install github.com/jalsol/everett/cmd/everett@v0.2.0
 go mod download all
 everett=.gosim/bin/everett
 casefile=.gosim/findings/flagship/finding-1.json

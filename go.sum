@@ -16,14 +16,8 @@ github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek
 github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6rSs7xps=
 github.com/google/go-cmp v0.6.0 h1:ofyhxvXcZhMsU5ulbFiLKl/XBFqE1GSq7atu8tAmTRI=
 github.com/google/go-cmp v0.6.0/go.mod h1:17dUlkBOakJ0+DkrSSNjCkIjxS6bF9zb3elmeNGIjoY=
-github.com/jalsol/everett v0.1.0 h1:V3W3DYLSHf4BWSML/I00V1mepwCCPK5cdo0+HXbTH04=
-github.com/jalsol/everett v0.1.0/go.mod h1:S1phivLAbe4oHwr2ijHaJgK2cg74BaPMG21axoYK9mo=
-github.com/jalsol/everett v0.1.1-0.20261216180142-c7360108954a h1:l0/BTipyG13OuvN8yUhN6+EkVlk++4+KWZIYTM4LQPc=
-github.com/jalsol/everett v0.1.1-0.20261216180142-c7360108954a/go.mod h1:S1phivLAbe4oHwr2ijHaJgK2cg74BaPMG21axoYK9mo=
-github.com/jalsol/everett v0.1.1-0.20261216183828-64438e3bf68e h1:tBMTGsWk8dAW81Etanxz7AI/vg7jtIViUXUzsJ7g6mE=
-github.com/jalsol/everett v0.1.1-0.20261216183828-64438e3bf68e/go.mod h1:S1phivLAbe4oHwr2ijHaJgK2cg74BaPMG21axoYK9mo=
-github.com/jalsol/everett v0.1.1-0.20261216201226-b3f049e89e69 h1:Vu5sa3AEJz5vmhf/IW+ilUdGxXrGV9YQ7ZwixnKx4gU=
-github.com/jalsol/everett v0.1.1-0.20261216201226-b3f049e89e69/go.mod h1:S1phivLAbe4oHwr2ijHaJgK2cg74BaPMG21axoYK9mo=
+github.com/jalsol/everett v0.2.0 h1:jzV+XJBkHUAusVdEkQEz1PxfW4kkUFpMaUCWYezgRBA=
+github.com/jalsol/everett v0.2.0/go.mod h1:S1phivLAbe4oHwr2ijHaJgK2cg74BaPMG21axoYK9mo=
 github.com/json-iterator/go v1.1.11 h1:uVUAXhF2To8cbw/3xN3pxj6kk7TYKs98NIrTqPlMWAQ=
 github.com/json-iterator/go v1.1.11/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/uOdHXbAo4=
 github.com/kr/pretty v0.3.1 h1:flRD4NNwYAUpkphVc1HcthR4KEIFJ65n8Mw5qdRn3LE=
