@@ -3,7 +3,7 @@ module github.com/jalsol/everett-checkout-example/harness
 go 1.26.12
 
 require (
-	github.com/jalsol/everett v0.1.1-0.20261216180142-c7360108954a
+	github.com/jalsol/everett v0.1.1-0.20261216183828-64438e3bf68e
 	github.com/jalsol/everett-checkout-example v0.0.0
 )
 
