@@ -38,8 +38,8 @@ The campaign exits `1` and retains three confirmed findings. Each finding has an
 artifact and a separate evidence file:
 
 ```
-.gosim/findings/everett-4095899878/finding-1.json
-.gosim/findings/everett-4095899878/finding-1-evidence.json
+.gosim/findings/everett-2410734631/finding-1.json
+.gosim/findings/everett-2410734631/finding-1-evidence.json
 ```
 
 The recorded evaluation detail is:
@@ -56,8 +56,8 @@ real sleeps; Everett adds deterministic scheduling and retained replay evidence.
 The committed artifacts can be read without running the workload:
 
 ```sh
-.gosim/bin/everett inspect .gosim/findings/everett-4095899878/finding-1.json
-.gosim/bin/everett replay --mode exact .gosim/findings/everett-4095899878/finding-1.json
+.gosim/bin/everett inspect .gosim/findings/everett-2410734631/finding-1.json
+.gosim/bin/everett replay --mode exact .gosim/findings/everett-2410734631/finding-1.json
 ```
 
 Exact replay exits `1` and reproduces the same evaluation detail.
@@ -69,7 +69,7 @@ mode:
 
 ```sh
 git apply upstream-fix.patch
-.gosim/bin/everett replay --mode regression .gosim/findings/everett-4095899878/finding-1.json
+.gosim/bin/everett replay --mode regression .gosim/findings/everett-2410734631/finding-1.json
 ```
 
 Regression replay exits `0`. The property is still exercised and now holds:
